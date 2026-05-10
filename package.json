@@ -1,0 +1,24 @@
+{
+	"name": "nepse-rocket",
+	"version": "1.0.0",
+	"description": "Multiplayer NEPSE virtual trading simulator using live Nepal Stock Exchange market data",
+	"scripts": {
+		"dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+		"dev:backend": "npm --prefix server run dev",
+		"dev:frontend": "npm --prefix app run dev",
+		"build": "npm --prefix server run tsc && npm --prefix app run build"
+	},
+	"prettier": {
+		"useTabs": true,
+		"importOrder": [
+			"^components/(.*)$",
+			"^[./]"
+		],
+		"importOrderSeparation": true,
+		"importOrderSortSpecifiers": true
+	},
+	"devDependencies": {
+		"@trivago/prettier-plugin-sort-imports": "^4.2.0",
+		"concurrently": "^8.2.2"
+	}
+}
